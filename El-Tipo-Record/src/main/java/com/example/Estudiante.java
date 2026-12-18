@@ -27,6 +27,20 @@
 
 package com.example;
 
-public record Estudiante() {
+import java.math.BigDecimal;
+import java.time.LocalDate;   // esta linea aparece luego que se importa el LocalDate
 
+public record Estudiante(
+		String nombre,
+		String apeliido1,
+		String apellido2,
+		Genero genero, // se tiene que crear un enum
+		int totalAsignaturas,
+		LocalDate fechaAlta,    // se tiene que importar el LocalDate
+		LocalDate fechaNacimiento,
+		Facultad facultad,    // se tiene que crear enum
+		BigDecimal beca //se tiene que importar BigDecimal
+		) {
+
+	
 }
