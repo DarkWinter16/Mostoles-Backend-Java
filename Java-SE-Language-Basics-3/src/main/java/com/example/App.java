@@ -1,84 +1,46 @@
-void main() {
-
-	/*
-	 * https://docs.oracle.com/javase/tutorial/java/nutsandbolts/index.html
+void main () {
+	
+	/* El Tipo String es inmutable
 	 * 
-	 * Los Tipos de Datos y Operadores
-	 */
-
-	byte a = 20;
-	short b = 20;
-
-	// La expresion siguiente causa un error por los operandos se
-	// convierten al tipo INT y no se puede almacenar un INT en un
-	// short, finalmente.
-	// ¿Como se soluciona?
-	// Pues, haciendo un Type Casting, que es un castellano en las
-	// empresas se dice simplemente un CASTEO (Forzar a convertir a un tipo
-	// de datos concreto)
-
-	// short resultado = a + b;
-
-	// La expresion anterior con Type Casting o CASTEO, seria como sigue:
-
-	short resultado = (short) (a + b);
-
-	/* Las sentencias de asginacion compuestaas (Compound Statements */
-
-	int x = 4;
-
-	x = x + 6;
+	 *  INMUTABLE  quiere decir que una vez construido no se puede modificar,
+	 *  como el tipo RECORD, por ejemplo
+	 *  
+	 *  En la mayoria de las ocasiones utilizar un tipo de String es correcto, pero
+	 *  si vamos a realizar allgun tipo de operacion de concatenacion de cadenas de
+	 *  caracteres , utilizar un tipo de String daria como resultado la generacion de 
+	 *  una gran cantidad de variables temporales que te podria consumir mucha
+	 *  memoria en cuyo caso en lugar de utillicar un tipo String de debe utilizar un
+	 *  StringBuilder que si es MUTABLE y no genera variables temporales que agotarian la 
+	 *  memoria del equipo */
 	
-	IO.println( "El resultado de la operacion : " + x);
 	
-	/* La sentencia x = x + 6, no lo vas a encontrar en el codigo de Java en 
-	 * ningun lugar, pues aunque es perfectamente valido, utilizar una
-	 * sentencia de asignacion compuesta es lo sugerido, no por que sea mas
-	 * compacta solamente, si no por la conversion de tipo implicita que hace 
-	 * que evite el CASTEO */
+	// Utilizamos el JSHELL para ejemplificar
 	
-	//IMPORTANTE !!! EL CASTEO (Type Casting) debe de ser evitado en la medida
-	// de lo posible, por que no redondea, si no que trunca, para que una cifra
-	//mas grande quepa dentro de un tipo de datos mas pequeño
+	// Utilizar el tipo StringBuilder
 	
-	x += 6;  // x = x + 6
+	StringBuilder s = new StringBuilder("Victor");
 	
-	short xx = 40;
-	long yy = 20L;
+	s.append("Rafael");
+	s.append("Machado");
 	
-	//xx = (short) (xx + yy);
+	IO.println(s.toString());
 	
-	xx += yy;  // xx = xx + yy;   
+	/* Para entender el ejemplo del uso de StringBuilder para concatenar vamos a 
+	 * utilizar una sentencia que explicaremos en profundidad en breve que es la 
+	 * sentencia de control de flujo , FOR que se utiliza para ejecutar un conjunto de
+	 * sentencias que se conoce, a priori, la cantidad de veces que se va a ejecutar el 
+	 * grupo de sentencias */
 	
-	/* Operador de auto incremento y auto decremento.
-	 * Para su explicacion utilizaremos una herramienta que se llama JSHELL
-	 * que antes no existia en Java, que en Python ha existido siempre,
-	 * y que esta disponible desde hace algunas versiones de Java */
-
-	/* ¿Para que sirve el JSHELL?
-	 * Permite evaluar expresiones complejas sin tener que crear metodos MAIN ni CLASES */
 	
-	/* Cuando el operador de auto incremento (++) o auto decremento (--)
-	 * esta solo en una expresion, da exactamente igual que vaya adelante o detras
-	 * NO asi cuando esta en una expresion conjuntamente con otros operadores */
+	/*A modo de ejemplo, para entender la sentencia for, vamos a pedir por consola
+	 que se suministre una palabra y dicha palabra la vamos a ir concatenando
+	 en una variable de Tipo String hasta que se llegue al valor de 10 o la palabra
+	 recibida sea EXIT */
 	
-	int z = 1;
 	
-	++z;
-	z++;
-	
-	//En una expresion si importa donde se ubique el operador de autoincremento
-	//++ o auto decremento --
-	
-	int j = 3 + ++z;
-	j = 3 + z++;
 	
 	
 }
-	
-	
-	
-	
 	
 	
 	
